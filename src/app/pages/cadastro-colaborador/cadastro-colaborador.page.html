@@ -1,13 +1,61 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>cadastro-colaborador</ion-title>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-colaboradores"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Editar Colaborador' : 'Novo Colaborador' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">cadastro-colaborador</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding fade-in">
+  <ion-card class="form-card">
+    <ion-card-content>
+      <form (ngSubmit)="salvar()">
+        <ion-item class="input-item">
+          <ion-input
+            label="Nome Completo *"
+            labelPlacement="floating"
+            type="text"
+            name="nome"
+            [(ngModel)]="colaborador.nome"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-input
+            label="Especialidade *"
+            labelPlacement="floating"
+            type="text"
+            name="especialidade"
+            [(ngModel)]="colaborador.especialidade"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-input
+            label="E-mail / Telefone *"
+            labelPlacement="floating"
+            type="text"
+            name="contato"
+            [(ngModel)]="colaborador.contato"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-select label="Situação" labelPlacement="floating" name="situacao" [(ngModel)]="colaborador.situacao">
+            <ion-select-option value="Ativo">Ativo</ion-select-option>
+            <ion-select-option value="Inativo">Inativo</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-button expand="block" type="submit" class="mt-2" color="secondary" shape="round">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Salvar Colaborador
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

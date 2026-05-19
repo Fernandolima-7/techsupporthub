@@ -2,12 +2,8 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
-  },
-  {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'login',
     pathMatch: 'full',
   },
   {
@@ -27,15 +23,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/lista-suportes/lista-suportes.page').then( m => m.ListaSuportesPage)
   },
   {
-    path: 'detalhes-suporte',
+    path: 'detalhes-suporte/:id',
     loadComponent: () => import('./pages/detalhes-suporte/detalhes-suporte.page').then( m => m.DetalhesSuportePage)
   },
   {
-    path: 'atualizar-andamento',
+    path: 'atualizar-andamento/:id',
     loadComponent: () => import('./pages/atualizar-andamento/atualizar-andamento.page').then( m => m.AtualizarAndamentoPage)
   },
   {
     path: 'cadastro-colaborador',
+    loadComponent: () => import('./pages/cadastro-colaborador/cadastro-colaborador.page').then( m => m.CadastroColaboradorPage)
+  },
+  {
+    path: 'cadastro-colaborador/:id',
     loadComponent: () => import('./pages/cadastro-colaborador/cadastro-colaborador.page').then( m => m.CadastroColaboradorPage)
   },
   {

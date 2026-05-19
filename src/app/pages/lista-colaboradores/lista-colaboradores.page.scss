@@ -1,0 +1,69 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: var(--ion-color-medium);
+  
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  p {
+    font-size: 16px;
+  }
+}
+
+.modern-list {
+  background: transparent;
+  padding: 0;
+
+  ion-item-sliding {
+    margin-bottom: 12px;
+    border-radius: var(--custom-card-radius);
+    box-shadow: var(--custom-box-shadow);
+    background: var(--ion-card-background, #ffffff);
+    overflow: hidden;
+  }
+
+  .custom-item {
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+    --background: transparent;
+
+    h2 {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      color: var(--ion-color-medium);
+      font-size: 14px;
+    }
+    
+    .contact-info {
+      font-size: 12px;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+  }
+
+  .avatar-icon {
+    font-size: 32px;
+    color: var(--ion-color-primary);
+    background: rgba(var(--ion-color-primary-rgb), 0.1);
+    padding: 8px;
+    border-radius: 50%;
+    margin-right: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .modern-list ion-item-sliding {
+    background: var(--ion-color-step-100, #1e293b);
+  }
+}

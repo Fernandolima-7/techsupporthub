@@ -1,13 +1,48 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>lista-colaboradores</ion-title>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Colaboradores</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">lista-colaboradores</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding fade-in">
+  
+  <div *ngIf="colaboradores.length === 0" class="empty-state">
+    <ion-icon name="person-outline"></ion-icon>
+    <p>Nenhum colaborador cadastrado.</p>
+  </div>
+
+  <ion-list *ngIf="colaboradores.length > 0" class="modern-list">
+    <ion-item-sliding *ngFor="let colab of colaboradores">
+      <ion-item class="custom-item" lines="none" detail="false">
+        <ion-icon name="person-outline" slot="start" class="avatar-icon"></ion-icon>
+        <ion-label>
+          <h2>{{ colab.nome }}</h2>
+          <p>{{ colab.especialidade }}</p>
+          <p class="contact-info">{{ colab.contato }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="getBadgeColor(colab.situacao)">
+          {{ colab.situacao }}
+        </ion-badge>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editarColaborador(colab.id)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="confirmarExclusao(colab.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="secondary" (click)="novoColaborador()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>

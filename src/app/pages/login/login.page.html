@@ -1,13 +1,47 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>login</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="login-content">
+  <div class="login-container fade-in">
+    <div class="logo-container">
+      <div class="logo-circle">
+        <ion-icon name="log-in-outline"></ion-icon>
+      </div>
+      <ion-text color="primary">
+        <h1>TechSupport Hub</h1>
+      </ion-text>
+      <p class="subtitle">Gerenciamento Inteligente de TI</p>
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">login</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <ion-card class="login-card">
+      <ion-card-content>
+        <form (ngSubmit)="login()">
+          <ion-item lines="full" class="input-item">
+            <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+            <ion-input
+              label="Usuário"
+              labelPlacement="floating"
+              type="text"
+              name="usuario"
+              [(ngModel)]="usuario"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="full" class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+            <ion-input
+              label="Senha"
+              labelPlacement="floating"
+              type="password"
+              name="senha"
+              [(ngModel)]="senha"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <ion-button expand="block" type="submit" class="login-btn mt-2" shape="round">
+            Entrar
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

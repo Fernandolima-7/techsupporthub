@@ -1,13 +1,62 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>detalhes-suporte</ion-title>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-suportes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">detalhes-suporte</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding fade-in" *ngIf="suporte">
+  <!-- Info Principal -->
+  <ion-card class="detail-card">
+    <ion-card-header>
+      <div class="header-actions">
+        <ion-card-subtitle>{{ suporte.dataAbertura | date:'dd/MM/yyyy HH:mm' }}</ion-card-subtitle>
+        <span class="badge-status" [ngClass]="getBadgeClassStatus(suporte.status)">{{ suporte.status }}</span>
+      </div>
+      <ion-card-title>{{ suporte.titulo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="info-row">
+        <ion-icon name="person-outline" color="medium"></ion-icon>
+        <span><strong>Solicitante:</strong> {{ suporte.nomeSolicitante }}</span>
+      </div>
+      <div class="info-row">
+        <ion-icon name="business-outline" color="medium"></ion-icon>
+        <span><strong>Departamento:</strong> {{ suporte.departamento }}</span>
+      </div>
+      <div class="info-row">
+        <ion-icon name="document-text-outline" color="medium"></ion-icon>
+        <span><strong>Descrição:</strong> {{ suporte.descricao }}</span>
+      </div>
+      <div class="info-row mt-2">
+        <span class="badge-prioridade" [ngClass]="getBadgeClassPrioridade(suporte.prioridade)">Prioridade {{ suporte.prioridade }}</span>
+        <span class="responsavel-name" *ngIf="responsavel">Resp: {{ responsavel.nome }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Botão Ação -->
+  <ion-button expand="block" color="secondary" shape="round" class="mt-2 mb-2" (click)="atualizar()" *ngIf="suporte.status !== 'Finalizado' && suporte.status !== 'Cancelado'">
+    <ion-icon name="build-outline" slot="start"></ion-icon>
+    Atualizar Andamento
+  </ion-button>
+
+  <!-- Timeline -->
+  <h3 class="section-title">Histórico de Andamento</h3>
+  <div class="timeline">
+    <div class="timeline-item" *ngFor="let item of suporte.timeline.slice().reverse()">
+      <div class="timeline-dot" [ngClass]="getBadgeClassStatus(item.status)"></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <span class="timeline-status">{{ item.status }}</span>
+          <span class="timeline-date">{{ item.data | date:'dd/MM HH:mm' }}</span>
+        </div>
+        <p class="timeline-obs">{{ item.observacao }}</p>
+        <p class="timeline-author">Por: {{ item.responsavel }}</p>
+      </div>
+    </div>
+  </div>
+
 </ion-content>

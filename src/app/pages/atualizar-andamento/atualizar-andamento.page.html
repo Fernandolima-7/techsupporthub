@@ -1,13 +1,42 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>atualizar-andamento</ion-title>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-suportes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Andamento</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">atualizar-andamento</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding fade-in" *ngIf="suporte">
+  <h2 class="form-title">{{ suporte.titulo }}</h2>
+  
+  <ion-card class="form-card">
+    <ion-card-content>
+      <form (ngSubmit)="salvar()">
+        <ion-item class="input-item">
+          <ion-select label="Status" labelPlacement="floating" name="status" [(ngModel)]="novoStatus" required>
+            <ion-select-option value="Pendente">Pendente</ion-select-option>
+            <ion-select-option value="Em andamento">Em andamento</ion-select-option>
+            <ion-select-option value="Finalizado">Finalizado</ion-select-option>
+            <ion-select-option value="Cancelado">Cancelado</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-select label="Responsável" labelPlacement="floating" name="responsavel" [(ngModel)]="novoResponsavelId" required>
+            <ion-select-option *ngFor="let colab of colaboradoresAtivos" [value]="colab.id">{{ colab.nome }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-textarea label="Observação / Parecer *" labelPlacement="floating" name="observacao" [(ngModel)]="novaObservacao" rows="5" required></ion-textarea>
+        </ion-item>
+
+        <ion-button expand="block" type="submit" class="mt-2" color="secondary" shape="round">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Registrar Andamento
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

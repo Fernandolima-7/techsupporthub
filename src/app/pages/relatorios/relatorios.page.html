@@ -1,13 +1,108 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>relatorios</ion-title>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Relatórios</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">relatorios</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding fade-in">
+  
+  <!-- Destaque: Top Colaborador -->
+  <ion-card class="highlight-card" *ngIf="topColaborador">
+    <ion-card-content class="text-center">
+      <ion-icon name="trophy-outline" class="trophy-icon"></ion-icon>
+      <h2>Destaque do Mês</h2>
+      <h3>{{ topColaborador.nome }}</h3>
+      <p>{{ topColaborador.count }} atendimentos realizados</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Gráfico de Barras: Status -->
+  <ion-card class="report-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="stats-chart-outline" color="primary"></ion-icon>
+        Por Status
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="bar-chart-container">
+        
+        <div class="bar-row">
+          <div class="bar-label">Pendentes ({{ statusStats.pendentes }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-warning" [style.width.%]="getPercentage(statusStats.pendentes)"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">Em andamento ({{ statusStats.emAndamento }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-info" [style.width.%]="getPercentage(statusStats.emAndamento)"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">Finalizados ({{ statusStats.finalizados }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-success" [style.width.%]="getPercentage(statusStats.finalizados)"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">Cancelados ({{ statusStats.cancelados }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-danger" [style.width.%]="getPercentage(statusStats.cancelados)"></div>
+          </div>
+        </div>
+
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Gráfico de Barras: Prioridade -->
+  <ion-card class="report-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="bar-chart-outline" color="secondary"></ion-icon>
+        Por Prioridade
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="bar-chart-container">
+        
+        <div class="bar-row">
+          <div class="bar-label">Baixa ({{ prioridadeStats.baixa }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-primary" [style.width.%]="getPercentage(prioridadeStats.baixa)"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">Média ({{ prioridadeStats.media }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-warning" [style.width.%]="getPercentage(prioridadeStats.media)"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">Alta ({{ prioridadeStats.alta }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-tertiary" [style.width.%]="getPercentage(prioridadeStats.alta)"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label">Crítica ({{ prioridadeStats.critica }})</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-danger" [style.width.%]="getPercentage(prioridadeStats.critica)"></div>
+          </div>
+        </div>
+
+      </div>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>

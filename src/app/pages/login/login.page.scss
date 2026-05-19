@@ -1,0 +1,75 @@
+.login-content {
+  --background: linear-gradient(135deg, var(--ion-color-primary-tint) 0%, var(--ion-color-secondary) 100%);
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 10px 0 5px;
+    color: white;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+  }
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+  ion-icon {
+    font-size: 40px;
+    color: var(--ion-color-primary);
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--custom-card-radius);
+  padding: 10px;
+  background: white;
+  
+  .input-item {
+    --background: transparent;
+    margin-bottom: 10px;
+  }
+
+  .login-btn {
+    margin-top: 20px;
+    --box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb), 0.3);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .login-content {
+    --background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  }
+  .login-card {
+    background: var(--ion-color-step-100, #1e293b);
+  }
+}

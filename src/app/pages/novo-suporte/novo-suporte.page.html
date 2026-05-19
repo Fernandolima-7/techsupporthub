@@ -1,13 +1,52 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>novo-suporte</ion-title>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-suportes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Suporte</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">novo-suporte</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding fade-in">
+  <ion-card class="form-card">
+    <ion-card-content>
+      <form (ngSubmit)="salvar()">
+        <ion-item class="input-item">
+          <ion-input label="Solicitante *" labelPlacement="floating" type="text" name="nomeSolicitante" [(ngModel)]="nomeSolicitante" required></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-input label="Departamento *" labelPlacement="floating" type="text" name="departamento" [(ngModel)]="departamento" required></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-input label="Título do Chamado *" labelPlacement="floating" type="text" name="titulo" [(ngModel)]="titulo" required></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-textarea label="Descrição *" labelPlacement="floating" name="descricao" [(ngModel)]="descricao" rows="4" required></ion-textarea>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-select label="Prioridade *" labelPlacement="floating" name="prioridade" [(ngModel)]="prioridade" required>
+            <ion-select-option value="Baixa">Baixa</ion-select-option>
+            <ion-select-option value="Média">Média</ion-select-option>
+            <ion-select-option value="Alta">Alta</ion-select-option>
+            <ion-select-option value="Crítica">Crítica</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-select label="Responsável *" labelPlacement="floating" name="responsavel" [(ngModel)]="colaboradorResponsavelId" required>
+            <ion-select-option *ngFor="let colab of colaboradoresAtivos" [value]="colab.id">{{ colab.nome }} ({{colab.especialidade}})</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-button expand="block" type="submit" class="mt-2" color="secondary" shape="round">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Abrir Chamado
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

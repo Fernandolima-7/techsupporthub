@@ -1,0 +1,24 @@
+.form-title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--ion-color-dark);
+}
+
+.form-card {
+  border-radius: var(--custom-card-radius);
+  box-shadow: var(--custom-box-shadow);
+  padding: 10px 0;
+  
+  .input-item {
+    --background: transparent;
+    margin-bottom: 12px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .form-title {
+    color: var(--ion-color-light);
+  }
+}

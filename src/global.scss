@@ -35,3 +35,106 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* 
+ * -----------------------------------------------------
+ * TechSupport Hub Custom Styles
+ * -----------------------------------------------------
+ */
+
+:root {
+  /* Cores principais: Verde e Azul */
+  --ion-color-primary: #0ca37f;
+  --ion-color-primary-rgb: 12,163,127;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #0b8f6f;
+  --ion-color-primary-tint: #24ac8c;
+
+  --ion-color-secondary: #0077b6;
+  --ion-color-secondary-rgb: 0,119,182;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255,255,255;
+  --ion-color-secondary-shade: #0069a0;
+  --ion-color-secondary-tint: #1a85bd;
+
+  --ion-background-color: #f8fafc;
+  --ion-text-color: #1e293b;
+  
+  --custom-card-radius: 16px;
+  --custom-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --custom-transition: all 0.3s ease-in-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #0f172a;
+    --ion-text-color: #f1f5f9;
+    --custom-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Typography modern (Google Fonts Inter/Outfit inspired, fallback to standard sans-serif) */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Custom Cards */
+ion-card {
+  border-radius: var(--custom-card-radius) !important;
+  box-shadow: var(--custom-box-shadow) !important;
+  transition: var(--custom-transition);
+  margin-bottom: 16px;
+  background: var(--ion-color-step-50, #ffffff);
+}
+
+@media (prefers-color-scheme: dark) {
+  ion-card {
+    background: var(--ion-color-step-100, #1e293b);
+  }
+}
+
+ion-card:active {
+  transform: scale(0.98);
+}
+
+/* Badges Status */
+.badge-status {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.badge-pendente { background: rgba(234, 179, 8, 0.2); color: #ca8a04; }
+.badge-andamento { background: rgba(14, 165, 233, 0.2); color: #0284c7; }
+.badge-finalizado { background: rgba(34, 197, 94, 0.2); color: #16a34a; }
+.badge-cancelado { background: rgba(239, 68, 68, 0.2); color: #dc2626; }
+
+/* Badges Prioridade */
+.badge-prioridade {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-baixa { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+.badge-media { background: rgba(234, 179, 8, 0.1); color: #d97706; }
+.badge-alta { background: rgba(249, 115, 22, 0.1); color: #ea580c; }
+.badge-critica { background: rgba(239, 68, 68, 0.1); color: #dc2626; }
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.mb-2 { margin-bottom: 8px; }
+.mt-2 { margin-top: 8px; }
+.p-3 { padding: 12px; }

@@ -1,0 +1,127 @@
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 20px 10px 10px;
+  color: var(--ion-color-dark);
+}
+
+.main-stat-card {
+  background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-secondary) 100%);
+  color: white;
+  
+  h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+}
+
+.stat-card {
+  margin: 8px 0;
+  cursor: pointer;
+  
+  p {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ion-color-medium);
+  }
+}
+
+/* CSS Circular Charts */
+.circle-chart {
+  position: relative;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.circle-inner {
+  background: var(--ion-card-background, #ffffff);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Chart */
+.main-chart {
+  width: 140px;
+  height: 140px;
+  background: conic-gradient(rgba(255,255,255,0.9) 100%, transparent 0);
+  
+  .circle-inner {
+    width: 120px;
+    height: 120px;
+    background: white;
+    color: var(--ion-color-primary);
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  .number {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .label {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+}
+
+/* Small Charts */
+.small-chart {
+  width: 70px;
+  height: 70px;
+  --p: 0%;
+  
+  .circle-inner {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .number {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+/* Status Colors */
+.pendente-chart {
+  background: conic-gradient(#ca8a04 var(--p), rgba(234, 179, 8, 0.2) 0);
+  .number { color: #ca8a04; }
+}
+
+.andamento-chart {
+  background: conic-gradient(#0284c7 var(--p), rgba(14, 165, 233, 0.2) 0);
+  .number { color: #0284c7; }
+}
+
+.finalizado-chart {
+  background: conic-gradient(#16a34a var(--p), rgba(34, 197, 94, 0.2) 0);
+  .number { color: #16a34a; }
+}
+
+.cancelado-chart {
+  background: conic-gradient(#dc2626 var(--p), rgba(239, 68, 68, 0.2) 0);
+  .number { color: #dc2626; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .section-title {
+    color: var(--ion-color-light);
+  }
+  
+  .circle-inner {
+    background: var(--ion-color-step-100, #1e293b);
+  }
+  
+  .main-chart .circle-inner {
+    background: var(--ion-color-step-100, #1e293b);
+    color: var(--ion-color-light);
+  }
+}

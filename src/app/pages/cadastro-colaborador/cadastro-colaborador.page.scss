@@ -1,0 +1,10 @@
+.form-card {
+  border-radius: var(--custom-card-radius);
+  box-shadow: var(--custom-box-shadow);
+  padding: 10px 0;
+  
+  .input-item {
+    --background: transparent;
+    margin-bottom: 12px;
+  }
+}

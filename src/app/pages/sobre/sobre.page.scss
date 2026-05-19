@@ -1,0 +1,81 @@
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px 0;
+
+  .logo-circle {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    margin-bottom: 15px;
+
+    ion-icon {
+      font-size: 44px;
+      color: white;
+    }
+  }
+
+  .app-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    color: var(--ion-color-dark);
+  }
+
+  .app-version {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.about-card {
+  border-radius: var(--custom-card-radius);
+  box-shadow: var(--custom-box-shadow);
+  padding: 10px 0;
+
+  .app-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ion-color-medium-shade);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 20px 16px 10px;
+    border-bottom: 1px solid var(--ion-color-step-100, #eee);
+    padding-bottom: 5px;
+  }
+  
+  .tech-list, .dev-list {
+    background: transparent;
+    
+    ion-item {
+      --background: transparent;
+      --padding-start: 16px;
+      --inner-padding-end: 16px;
+      
+      ion-icon {
+        font-size: 24px;
+      }
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo-container .app-title { color: var(--ion-color-light); }
+  .about-card .section-title { 
+    color: var(--ion-color-light);
+    border-color: var(--ion-color-step-200, #334155);
+  }
+}

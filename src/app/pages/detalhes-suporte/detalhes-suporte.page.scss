@@ -1,0 +1,138 @@
+.detail-card {
+  border-radius: var(--custom-card-radius);
+  box-shadow: var(--custom-box-shadow);
+  
+  .header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  ion-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    margin-bottom: 12px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    
+    ion-icon {
+      margin-right: 8px;
+      margin-top: 2px;
+    }
+    
+    span {
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ion-color-medium-shade);
+    }
+  }
+
+  .responsavel-name {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+  }
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 20px 10px 16px;
+  color: var(--ion-color-dark);
+}
+
+/* Timeline Customizada */
+.timeline {
+  padding: 0 10px;
+  margin-bottom: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 24px;
+  padding-bottom: 20px;
+  
+  &:not(:last-child):before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 15px;
+    bottom: 0;
+    width: 2px;
+    background: var(--ion-color-step-150, #d7d8da);
+  }
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--ion-card-background, #ffffff);
+  box-shadow: 0 0 0 1px var(--ion-color-medium);
+}
+
+.timeline-content {
+  background: var(--ion-card-background, #ffffff);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    
+    .timeline-status {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ion-color-dark);
+    }
+    
+    .timeline-date {
+      font-size: 12px;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  .timeline-obs {
+    font-size: 14px;
+    margin: 0 0 8px;
+    color: var(--ion-color-medium-shade);
+  }
+
+  .timeline-author {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--ion-color-medium);
+    margin: 0;
+    text-align: right;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .detail-card ion-card-title, .section-title, .timeline-status {
+    color: var(--ion-color-light);
+  }
+  
+  .timeline-content {
+    background: var(--ion-color-step-100, #1e293b);
+  }
+  
+  .timeline-item:not(:last-child):before {
+    background: var(--ion-color-step-200, #334155);
+  }
+  
+  .timeline-dot {
+    border-color: var(--ion-color-step-100, #1e293b);
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "techsupporthub",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
